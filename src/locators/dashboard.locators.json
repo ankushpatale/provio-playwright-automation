@@ -4,5 +4,6 @@
   "headerToggler": "button.header-toggler.app-shell-toggler",
   "analyticsNavigationLinkName": "Analytics",
   "analyticsTabName": "Analytics",
-  "tasksTabName": "Tasks"
+  "tasksTabName": "Tasks",
+  "tabNavLinkPattern": "a.nav-link:has(svg):text(\"%s\")"
 }

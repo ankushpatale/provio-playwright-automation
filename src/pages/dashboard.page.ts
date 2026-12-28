@@ -1,44 +1,32 @@
 import type { Page } from "@playwright/test";
-import dashboardLocators from "../locators/dashboard.locators.json";
+import dashboardLocatorsJSON from "../locators/dashboard.locators.json";
+
+type LocatorMap = Record<string, string>;
+
+const loc = dashboardLocatorsJSON as typeof dashboardLocatorsJSON & LocatorMap;
 
 export class DashboardPage {
   constructor(private readonly page: Page) {}
 
-  get locators() {
-    return {
-      accountMenuToggle: this.page.locator(dashboardLocators.accountMenuToggle),
-      logoutControl: this.page.getByText(dashboardLocators.logoutControlText, {
-        exact: true,
-      }),
-      headerToggler: this.page.locator(dashboardLocators.headerToggler),
-      analyticsNavigationLink: this.page.getByRole("link", {
-        name: dashboardLocators.analyticsNavigationLinkName,
-        exact: true,
-      }),
-      analyticsTab: this.page.getByRole("button", {
-        name: dashboardLocators.analyticsTabName,
-        exact: true,
-      }),
-      tasksTab: this.page.getByRole("button", {
-        name: dashboardLocators.tasksTabName,
-        exact: true,
-      }),
-    };
+  static async toggleSidebar(page: Page) {
+    await page.locator(loc.headerToggler).click();
   }
 
-  async toggleSidebar() {
-    await this.locators.headerToggler.click();
+  static async openTab(page: Page, tabName: string) {
+    const selector = loc.tabNavLinkPattern.replace("%s", tabName);
+    await page.locator(selector).click();
   }
 
-  async openAnalytics() {
-    await this.locators.analyticsNavigationLink.click();
-    await this.page.waitForURL(/\/home\/analytics\/?$/);
-    await this.page.locator(".dashboard-tabs").waitFor({ state: "visible" });
+  static async openAnalytics(page: Page) {
+    await page.locator(loc.analyticsNavigationLink).click();
+    await page.waitForURL(/\/home\/analytics\/?$/);
+    await page.locator(".dashboard-tabs").waitFor({ state: "visible" });
   }
 
-  async logout() {
-    await this.locators.accountMenuToggle.click();
-    await this.locators.logoutControl.click();
-    await this.page.waitForURL(/\/login\/?$/);
+  static async logout(page: Page) {
+    await page.locator(loc.accountMenuToggle).click();
+    await page.getByText(loc.logoutControlText, { exact: true }).click();
+    await page.waitForURL(/\/login\/?$/);
   }
+
 }

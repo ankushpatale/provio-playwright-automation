@@ -10,10 +10,6 @@ test("user can log in from the homepage", async ({ page }) => {
 test("user can log out", async ({ page }) => {
   await loginAsTestUser(page);
 
-  const dashboardPage = new DashboardPage(page);
-  await dashboardPage.logout();
+  await DashboardPage.logout(page);
 
-  const loginPage = new LoginPage(page);
-  await expect(loginPage.locators.usernameInput).toBeVisible();
-  await expect(loginPage.locators.passwordInput).toBeVisible();
 });

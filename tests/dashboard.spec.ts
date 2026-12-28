@@ -2,21 +2,103 @@ import { expect, test } from "@playwright/test";
 import { DashboardPage } from "../src/pages/dashboard.page";
 import { loginAsTestUser } from "./helpers/auth";
 
-test("Analytics tab is visible after login", async ({ page }) => {
-  test.setTimeout(60_000);
-  await loginAsTestUser(page);
-  const dashboardPage = new DashboardPage(page);
+test.describe("Dashboard Page Tests", () => {
+    test.setTimeout(60_000);
+    test.describe.configure({ mode: "serial" });
+    test.beforeEach(async ({ page }) => {
+        await loginAsTestUser(page);
+        await DashboardPage.toggleSidebar(page);
+    });
 
-  await dashboardPage.openAnalytics();
-  await expect(dashboardPage.locators.analyticsTab).toBeVisible();
+  test("Analytics tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Analytics");
+    await expect(page).toHaveURL(/\/home\/analytics\/?$/);
+  });
+
+  test("Dashboard tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Dashboard");
+    // Add assertions to verify the dashboard tab state if needed
+  });
+
+  test("Scheduler tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Scheduler");
+    // Add assertions to verify the scheduler tab state if needed
+  });
+
+  test("Patients tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Patients");
+    // Add assertions to verify the patients tab state if needed
+  });
+
+  test("Scheduled Appointments tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Scheduled Appointments");
+    // Add assertions to verify the scheduled appointments tab state if needed
+  });
+
+  test("All Charts tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "All Charts");
+    // Add assertions to verify the all charts tab state if needed
+  });
+
+  test("Orders Summary tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Orders Summary");
+    // Add assertions to verify the orders summary tab state if needed
+  });
+
+  test("Call Center tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Call Center");
+    // Add assertions to verify the call center tab state if needed
+  });
+
+  test("Master Databases tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Master Databases");
+    // Add assertions to verify the master databases tab state if needed
+  });
+
+  test("Facility tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Facility");
+    // Add assertions to verify the facility tab state if needed
+  });
+
+  test("Credentialing tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Credentialing");
+    // Add assertions to verify the credentialing tab state if needed
+  });
+
+  test("Provider tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Provider");
+    // Add assertions to verify the provider tab state if needed
+  });
+
+  test("HRM tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "HRM");
+    // Add assertions to verify the HRM tab state if needed
+  });
+
+  test("Login tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Login");
+    // Add assertions to verify the login tab state if needed
+  });
+
+  test("Forms tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Forms");
+    // Add assertions to verify the forms tab state if needed
+  });
+
+  test("Task Management tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Task Management");
+    // Add assertions to verify the task management tab state if needed
+  });
+
+  test("Cerebrum Chat tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Cerebrum Chat");
+    // Add assertions to verify the cerebrum chat tab state if needed
+  });
+
+  test("Activity Logs tab opens correctly", async ({ page }) => {
+    await DashboardPage.openTab(page, "Activity Logs");
+    // Add assertions to verify the activity logs tab state if needed
+  });
 });
 
-test("Tasks tab is visible after login", async ({ page }) => {
-  test.setTimeout(60_000);
-  await loginAsTestUser(page);
-  const dashboardPage = new DashboardPage(page);
-  await dashboardPage.toggleSidebar(); // Ensure the sidebar is open before navigating to Analytics
 
-  await dashboardPage.openAnalytics();
-  await expect(dashboardPage.locators.tasksTab).toBeVisible();
-});

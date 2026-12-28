@@ -1,26 +1,23 @@
 import type { Page } from "@playwright/test";
-import loginLocators from "../locators/login.locators.json";
+import loginLocatorsJSON from "../locators/login.locators.json";
+
+type LocatorMap = Record<string, string>;
+
+
+
+const loc = loginLocatorsJSON as typeof loginLocatorsJSON & LocatorMap;
 
 export class LoginPage {
   constructor(private readonly page: Page) {}
 
-  get locators() {
-    return {
-      usernameInput: this.page.locator(loginLocators.usernameInput),
-      passwordInput: this.page.locator(loginLocators.passwordInput),
-      loginButton: this.page.getByRole("button", {
-        name: loginLocators.loginButtonName,
-      }),
-    };
-  }
 
   async open() {
     await this.page.goto("/login");
   }
 
-  async login(username: string, password: string) {
-    await this.locators.usernameInput.fill(username);
-    await this.locators.passwordInput.fill(password);
-    await this.locators.loginButton.click();
+  static async login(page: Page, username: string, password: string) {
+    await page.locator(loc.usernameInput).fill(username);
+    await page.locator(loc.passwordInput).fill(password);
+    await page.getByRole("button", { name: loc.loginButtonName }).click();
   }
 }

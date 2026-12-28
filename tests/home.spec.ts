@@ -2,10 +2,12 @@ import { expect, test } from "@playwright/test";
 import { HomePage } from "../src/pages/home.page";
 
 test("homepage displays the Provio Solutions title", async ({ page }) => {
-  const homePage = new HomePage(page);
+  await HomePage.open(page);
 
-  await homePage.open();
-  await page.waitForTimeout(2000); // Wait for 1 second to ensure the page is fully loaded
+  // Assert the site logo/title is visible
+  const siteTitle = page.getByRole("img", { name: "Provio Solutions Logo" });
+  await expect(siteTitle).toBeVisible();
 
-  await expect(homePage.locators.siteTitle).toBeVisible();
+  // Also assert the site text
+  await expect(page.getByText("Provio Solutions")).toBeVisible();
 });

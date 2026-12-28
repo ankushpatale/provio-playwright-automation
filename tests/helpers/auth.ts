@@ -10,12 +10,9 @@ export async function loginAsTestUser(page: Page) {
     throw new Error("Set TEST_USERNAME and TEST_PASSWORD in .env to run authenticated tests.");
   }
 
-  const homePage = new HomePage(page);
-  const loginPage = new LoginPage(page);
-
-  await homePage.open();
-  await homePage.clickLoginButton();
+  await HomePage.open(page);
+  await HomePage.clickLoginButton(page);
   await expect(page).toHaveURL(/\/login\/?$/);
-  await loginPage.login(username, password);
+  await LoginPage.login(page, username, password);
   await expect(page).not.toHaveURL(/\/login\/?$/);
 }
