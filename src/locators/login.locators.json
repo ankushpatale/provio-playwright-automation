@@ -1,0 +1,5 @@
+{
+  "usernameInput": "input:not([type])",
+  "passwordInput": "input[type='password']",
+  "loginButtonName": "Login"
+}

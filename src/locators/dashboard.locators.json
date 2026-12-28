@@ -1,0 +1,8 @@
+{
+  "accountMenuToggle": "li.nav-item.dropdown > a.nav-link.py-0",
+  "logoutControlText": "Log out",
+  "headerToggler": "button.header-toggler.app-shell-toggler",
+  "analyticsNavigationLinkName": "Analytics",
+  "analyticsTabName": "Analytics",
+  "tasksTabName": "Tasks"
+}

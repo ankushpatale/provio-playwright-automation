@@ -1,0 +1,4 @@
+{
+  "siteTitle": "Provio Solutions",
+  "loginButton": "a[href='/login'] > button.btn-md"
+}
