@@ -1,0 +1,18 @@
+{
+  "addPatientsNavigationLink": "a.nav-link[href=\"/home/patient\"]",
+  "addPatientButton": "button.dashboard-dark-add-button",
+  "patientModal": ".patient-theme-modal",
+  "facilitySelect": "label:has-text(\"Select Facility\") + .basic-multi-select",
+  "patientTypeSelect": "label:has-text(\"Patient Type\") + .basic-multi-select",
+  "reactSelectCombobox": "input[role=\"combobox\"]",
+  "roomNumber": "input[placeholder=\"Room Number\"]",
+  "demographicsTab": "a.nav-link:text-is(\"Demographics\")",
+  "firstName": "#firstName",
+  "lastName": "#lastName",
+  "dateOfBirth": ".ui-date-input",
+  "gender": "#gender",
+  "age": "#age",
+  "emergencyName": "#emergencyName",
+  "emergencyPhone": "#emergencyPhone",
+  "submitPatient": "button.MuiButton-contained:has-text(\"Submit\")"
+}
