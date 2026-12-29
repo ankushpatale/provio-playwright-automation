@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { DashboardPage } from "../../src/provio/pages/dashboard.page";
-import { loginAsTestUser } from "../helpers/auth";
+import { loginAsTestUser } from "../../src/provio/helpers/auth";
 
 test.describe("Dashboard Page Tests", () => {
   test.setTimeout(60_000);

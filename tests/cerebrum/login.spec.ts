@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { CerebrumLoginPage } from "../pages/login.page";
+import { CerebrumLoginPage } from "../../src/cerebrum/pages/login.page";
 
 test.use({ baseURL: "https://cerebrumhc.com/" });
 

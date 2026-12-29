@@ -1,6 +1,6 @@
 import { test } from "@playwright/test";
 import { DashboardPage } from "../../src/provio/pages/dashboard.page";
-import { loginAsTestUser } from "../helpers/auth";
+import { loginAsTestUser } from "../../src/provio/helpers/auth";
 
 test("user can log in from the homepage", async ({ page }) => {
   await loginAsTestUser(page);
