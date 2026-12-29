@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
-import { DashboardPage } from "../src/pages/dashboard.page";
-import { loginAsTestUser } from "./helpers/auth";
+import { DashboardPage } from "../../src/provio/pages/dashboard.page";
+import { loginAsTestUser } from "../helpers/auth";
 
 test.describe("Dashboard Page Tests", () => {
-    test.setTimeout(60_000);
-    test.describe.configure({ mode: "serial" });
-    test.beforeEach(async ({ page }) => {
-        await loginAsTestUser(page);
-        await DashboardPage.toggleSidebar(page);
-    });
+  test.setTimeout(60_000);
+  test.describe.configure({ mode: "serial" });
+  test.beforeEach(async ({ page }) => {
+    await loginAsTestUser(page);
+    await DashboardPage.toggleSidebar(page);
+  });
 
   test("Analytics tab opens correctly", async ({ page }) => {
     await DashboardPage.openTab(page, "Analytics");

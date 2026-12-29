@@ -1,8 +1,7 @@
-import { expect, test } from "@playwright/test";
-import { DashboardPage } from "../src/pages/dashboard.page";
-import { loginAsTestUser } from "./helpers/auth";
-import { LoginPage } from "../src/pages/login.page";
-//
+import { test } from "@playwright/test";
+import { DashboardPage } from "../../src/provio/pages/dashboard.page";
+import { loginAsTestUser } from "../helpers/auth";
+
 test("user can log in from the homepage", async ({ page }) => {
   await loginAsTestUser(page);
 });

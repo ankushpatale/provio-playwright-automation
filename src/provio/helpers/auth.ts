@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
-import { HomePage } from "../../src/pages/home.page";
-import { LoginPage } from "../../src/pages/login.page";
+import { HomePage } from "../pages/home.page";
+import { LoginPage } from "../pages/login.page";
 
 export async function loginAsTestUser(page: Page) {
   const username = process.env.TEST_USERNAME;

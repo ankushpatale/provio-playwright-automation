@@ -1,0 +1,7 @@
+{
+  "usernameInput": "input",
+  "passwordInput": "input[type='password']",
+  "loginButtonName": "Login",
+  "onlineModeButtonName": "Online",
+  "dashboardHeading": "Today's Appointments"
+}

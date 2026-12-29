@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { HomePage } from "../src/pages/home.page";
+import { HomePage } from "../../src/provio/pages/home.page";
 
 test("homepage displays the Provio Solutions title", async ({ page }) => {
   await HomePage.open(page);
